@@ -1,0 +1,84 @@
+{
+  "test_size": 150,
+  "accuracy": 0.74,
+  "precision": 0.7432432432432432,
+  "recall": 0.7333333333333333,
+  "f1": 0.738255033557047,
+  "roc_auc": 0.8248888888888889,
+  "confusion_matrix": {
+    "format": "[[TN, FP], [FN, TP]]",
+    "matrix": [
+      [
+        56,
+        19
+      ],
+      [
+        20,
+        55
+      ]
+    ]
+  },
+  "best_val_f1": 0.7785234899328859,
+  "sample_errors": [
+    {
+      "text": "awh!! how adorable!",
+      "true": 0,
+      "pred": 1,
+      "prob_toxic": 0.864
+    },
+    {
+      "text": "i used to feel sorry for chomsky for being a frail old man. now i hope he falls victim to the vaccine",
+      "true": 1,
+      "pred": 0,
+      "prob_toxic": 0.006
+    },
+    {
+      "text": "i bet his depends were full. jill was off camera with her shovel and diaper bag\u2026\u2026",
+      "true": 1,
+      "pred": 0,
+      "prob_toxic": 0.078
+    },
+    {
+      "text": "never get too attached, yeah, they all sluts",
+      "true": 1,
+      "pred": 0,
+      "prob_toxic": 0.357
+    },
+    {
+      "text": "aw yay! what\u2019s their story? x",
+      "true": 0,
+      "pred": 1,
+      "prob_toxic": 0.983
+    },
+    {
+      "text": "oh man who\u2019s cutting the onions",
+      "true": 0,
+      "pred": 1,
+      "prob_toxic": 0.992
+    },
+    {
+      "text": "we got a dementia patient & the joker running the united states, but at least she\u2019s female & poc right? \ud83d\ude01 \ud83d\ude0f",
+      "true": 1,
+      "pred": 0,
+      "prob_toxic": 0.434
+    },
+    {
+      "text": "why did my mind make up the meaning of ggg?\ud83d\ude2d girls got giggles",
+      "true": 0,
+      "pred": 1,
+      "prob_toxic": 0.903
+    },
+    {
+      "text": "we can see and feel evil in lauren boebert'eyes !",
+      "true": 1,
+      "pred": 0,
+      "prob_toxic": 0.135
+    },
+    {
+      "text": "allen west is a war criminal and obama killing 13 year old boys for being 13 is ok. i am a lib and have an iq of 2.",
+      "true": 1,
+      "pred": 0,
+      "prob_toxic": 0.045
+    }
+  ]
+}

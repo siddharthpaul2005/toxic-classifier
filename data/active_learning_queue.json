@@ -1,0 +1,66 @@
+{
+  "pool_size": 300,
+  "top_k": 10,
+  "queue": [
+    {
+      "text": "so if you #trumptards are in agreement as to what's happening at capitol hill, your more delusional than i ever thought. v.p. pence, invoke the 25th ammendment...... #trumpmustgo!!!",
+      "prob_toxic": 0.5102,
+      "entropy": 0.6929,
+      "true_label_for_eval_only": 1
+    },
+    {
+      "text": "if this doesn\u2019t included her ingesting cyanide at the end of this video it has all been a waste.",
+      "prob_toxic": 0.478,
+      "entropy": 0.6922,
+      "true_label_for_eval_only": 1
+    },
+    {
+      "text": "soros you antichrist demon you will have a special place in the lake of fire",
+      "prob_toxic": 0.4753,
+      "entropy": 0.6919,
+      "true_label_for_eval_only": 1
+    },
+    {
+      "text": "ive checked out your channel and this shit is hilarious. im watching these high and they make me cry of laughter, thank you!",
+      "prob_toxic": 0.5288,
+      "entropy": 0.6915,
+      "true_label_for_eval_only": 0
+    },
+    {
+      "text": "pos!",
+      "prob_toxic": 0.5438,
+      "entropy": 0.6893,
+      "true_label_for_eval_only": 1
+    },
+    {
+      "text": "is it legal for these libcunts to spend campaign money for private security? doesn't sound right to me..........need a fucking house investigation, nancy!",
+      "prob_toxic": 0.5443,
+      "entropy": 0.6892,
+      "true_label_for_eval_only": 1
+    },
+    {
+      "text": "lookin like yhorm from dark souls. neato",
+      "prob_toxic": 0.455,
+      "entropy": 0.6891,
+      "true_label_for_eval_only": 0
+    },
+    {
+      "text": "any scene with the baron. my favourite character by far!",
+      "prob_toxic": 0.4513,
+      "entropy": 0.6884,
+      "true_label_for_eval_only": 0
+    },
+    {
+      "text": "wipe out the entire state! i hope it sucks all of the people out of their homes and drops them in the ocean. god knows the us needs an enema and california is the bowels of the country. buh byeeeeee t",
+      "prob_toxic": 0.5547,
+      "entropy": 0.6871,
+      "true_label_for_eval_only": 1
+    },
+    {
+      "text": "we got a dementia patient & the joker running the united states, but at least she\u2019s female & poc right? \ud83d\ude01 \ud83d\ude0f",
+      "prob_toxic": 0.4338,
+      "entropy": 0.6844,
+      "true_label_for_eval_only": 1
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Toxic Comment Classifier — Live Demo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #fafafa;
+    color: #1a1a1a;
+  }
+  h1 { font-size: 1.4rem; }
+  .sub { color: #666; margin-bottom: 24px; font-size: 0.9rem; }
+  textarea {
+    width: 100%;
+    height: 90px;
+    font-size: 1rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    resize: vertical;
+  }
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .result {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: white;
+    display: none;
+  }
+  .label {
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .toxic { background: #ffe2e2; color: #b30000; }
+  .nottoxic { background: #e2ffe9; color: #007a2f; }
+  .tokens { margin-top: 16px; line-height: 2.2; font-size: 1.05rem; }
+  .token {
+    padding: 2px 4px;
+    border-radius: 4px;
+    margin-right: 2px;
+  }
+  .endpoints {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: #555;
+    border-top: 1px solid #eee;
+    padding-top: 16px;
+  }
+  code { background: #eee; padding: 2px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Toxic Comment Classifier</h1>
+<div class="sub">
+  PyTorch BiLSTM + Attention, trained from scratch on the
+  <a href="https://github.com/surge-ai/toxicity" target="_blank">Surge AI Toxicity dataset</a>
+  (1,000 labeled comments). Test F1: 0.74, ROC-AUC: 0.82.
+</div>
+
+<textarea id="inputText" placeholder="Type a comment to classify...">you are a complete idiot and should just die</textarea>
+<br />
+<button id="predictBtn" onclick="predict()">Classify</button>
+
+<div class="result" id="result">
+  <div id="labelBadge" class="label"></div>
+  <div style="max-width: 300px; margin-top: 16px;">
+    <canvas id="probChart" height="60"></canvas>
+  </div>
+  <div class="tokens" id="tokens"></div>
+  <div style="margin-top: 10px; font-size: 0.8rem; color: #888;">
+    Word highlighting shows attention weight — darker red = the model paid more
+    attention to that word when making its decision.
+  </div>
+</div>
+
+<div class="endpoints">
+  API running at <code>http://localhost:8000</code> (start with
+  <code>uvicorn main:app --reload --port 8000</code> from the <code>api/</code> folder).
+  Endpoints: <code>POST /predict</code>, <code>GET /uncertain</code>, <code>GET /health</code>.
+</div>
+
+<script>
+const API_URL = "http://localhost:8000";
+let chart = null;
+
+async function predict() {
+  const text = document.getElementById("inputText").value.trim();
+  if (!text) return;
+
+  const btn = document.getElementById("predictBtn");
+  btn.disabled = true;
+  btn.textContent = "Classifying...";
+
+  try {
+    const res = await fetch(`${API_URL}/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+    const data = await res.json();
+    render(data);
+  } catch (e) {
+    alert("Could not reach API at " + API_URL + ". Make sure the FastAPI server is running.\n\n" + e);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Classify";
+  }
+}
+
+function render(data) {
+  document.getElementById("result").style.display = "block";
+
+  const badge = document.getElementById("labelBadge");
+  const isToxic = data.label === "toxic";
+  badge.textContent = `${data.label.toUpperCase()}  (p = ${data.toxic_probability.toFixed(3)})`;
+  badge.className = "label " + (isToxic ? "toxic" : "nottoxic");
+
+  // Chart
+  const ctx = document.getElementById("probChart").getContext("2d");
+  if (chart) chart.destroy();
+  chart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: ["Toxicity probability"],
+      datasets: [{
+        data: [data.toxic_probability],
+        backgroundColor: isToxic ? "#e57373" : "#81c784",
+      }],
+    },
+    options: {
+      indexAxis: "y",
+      scales: { x: { min: 0, max: 1 } },
+      plugins: { legend: { display: false } },
+    },
+  });
+
+  // Token attention highlighting
+  const maxW = Math.max(...data.attention_weights, 0.0001);
+  const tokensHtml = data.tokens.map((tok, i) => {
+    const w = data.attention_weights[i] / maxW;
+    const alpha = (0.1 + w * 0.7).toFixed(2);
+    return `<span class="token" style="background: rgba(229,57,53,${alpha})">${escapeHtml(tok)}</span>`;
+  }).join(" ");
+  document.getElementById("tokens").innerHTML = tokensHtml;
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+</script>
+</body>
+</html>
